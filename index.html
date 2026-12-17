@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pink Beauty Salon – Oujda</title>
+<meta name="description" content="Pink Beauty Salon, Oujda : coiffure, maquillage, épilation, soins du visage, cils et ongles. Tarifs et réservation WhatsApp.">
+<meta name="theme-color" content="#3b0f48">
+<meta property="og:title" content="Pink Beauty Salon – Oujda">
+<meta property="og:description" content="Coiffure, maquillage, soins et ongles à Oujda. Réservation par WhatsApp.">
+<meta property="og:image" content="hero.webp">
+<link rel="preload" as="image" href="hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500;600&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e6097f;--plum:#7a1c86;--deep:#3b0f48;--ink:#2a1530;--mute:#6f5a77;--bg:#fdf9fc;--card:#fff;--line:#ecdcf0;--r:22px;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{font-family:Jost,Cairo,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+[dir=rtl] body,[dir=rtl] button{font-family:Cairo,Jost,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Cairo,serif;font-weight:500;line-height:1.15}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:Cairo,serif;font-weight:700}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+section{padding:88px 0}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);font-weight:600;margin-bottom:10px}
+[dir=rtl] .eyebrow{letter-spacing:0}
+h2{font-size:clamp(2rem,4.5vw,3rem);color:var(--deep);margin-bottom:34px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* ---------- LANGUAGE GATE ---------- */
+#gate{position:fixed;inset:0;z-index:100;display:none;place-items:center;text-align:center;padding:24px;color:#fff;
+ background:linear-gradient(180deg,rgba(42,21,48,.78),rgba(59,15,72,.9)),url(hero.webp) 55% center/cover #3b0f48}
+#gate.on{display:grid}
+#gate .box{animation:up .8s both;max-width:520px;width:100%}
+#gate h1{font-size:clamp(2.4rem,8vw,4rem);color:#fff}
+#gate h1 em{color:#ff6fb5;font-style:italic}
+#gate p{color:#f1d9f3;margin:10px 0 30px}
+.glogo{width:96px;height:96px;object-fit:cover;border-radius:24px;margin-bottom:18px;box-shadow:0 14px 34px #0006;border:2px solid #ffffff55}
+.langs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.langs button{font-family:inherit;font-weight:500;font-size:1.1rem;padding:14px 28px;border-radius:99px;border:1.5px solid #ffffff80;background:#ffffff1f;color:#fff;cursor:pointer;transition:.3s;backdrop-filter:blur(6px);display:inline-flex;align-items:center}
+.langs button:hover,.langs button:focus-visible{background:#fff;color:var(--plum);transform:translateY(-3px)}
+
+/* ---------- NAV ---------- */
+header{position:fixed;top:0;inset-inline:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:#fdf9fce6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--deep);font-weight:700}
+.logo b{color:var(--pink);font-style:italic;font-weight:500}
+.logo img{height:44px;width:44px;object-fit:cover;border-radius:12px;box-shadow:0 4px 14px #7a1c8630}
+.links{display:flex;gap:28px;align-items:center;font-size:.95rem}
+.links a:not(.btn){position:relative;padding:4px 0}
+.links a:not(.btn)::after{content:"";position:absolute;inset-inline:0;bottom:0;height:2px;background:var(--pink);transform:scaleX(0);transition:.3s}
+.links a:not(.btn):hover::after{transform:scaleX(1)}
+.lsw{display:flex;gap:2px;background:#f3e6f6;border-radius:99px;padding:3px}
+.lsw button{border:0;background:0;font-family:inherit;font-weight:600;font-size:.78rem;padding:6px 11px;border-radius:99px;cursor:pointer;color:var(--plum);display:inline-flex;align-items:center}
+.lsw button.on{background:var(--plum);color:#fff}
+.fl{display:inline-block;flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;margin-inline-end:12px;box-shadow:0 0 0 1px #0003}
+.fl svg{width:100%;height:100%;display:block}
+.lsw .fl{width:18px;height:18px;margin-inline-end:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:99px;background:linear-gradient(120deg,var(--pink),var(--plum));color:#fff;font-weight:500;border:0;cursor:pointer;transition:.3s;box-shadow:0 10px 26px #e6097f44;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px #e6097f55}
+.btn.ghost{background:#ffffff1f;border:1.5px solid #ffffffa0;box-shadow:none;backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:#fff;color:var(--plum)}
+.burger{display:none;background:0;border:0;font-size:1.7rem;color:var(--deep);cursor:pointer;padding:6px 10px}
+
+/* ---------- HERO (photo background) ---------- */
+#hero{position:relative;margin-top:68px;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);padding:0;display:flex;align-items:center;color:#fff;overflow:hidden;background:#2a1530}
+#hero .bg{position:absolute;inset:0;background:url(hero.webp) 58% center/cover no-repeat;transform:scale(1.04);animation:kb 22s ease-in-out infinite alternate}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;
+ background:linear-gradient(90deg,rgba(42,21,48,.94) 0%,rgba(42,21,48,.78) 38%,rgba(42,21,48,.25) 70%,rgba(42,21,48,.1) 100%),
+            linear-gradient(0deg,rgba(42,21,48,.55),transparent 35%)}
+[dir=rtl] #hero::before{background:linear-gradient(270deg,rgba(42,21,48,.94) 0%,rgba(42,21,48,.78) 38%,rgba(42,21,48,.25) 70%,rgba(42,21,48,.1) 100%),linear-gradient(0deg,rgba(42,21,48,.55),transparent 35%)}
+#hero .wrap{position:relative;z-index:2;width:100%;padding-top:48px;padding-bottom:96px}
+.msgs{display:grid;max-width:600px}
+.msg{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease,visibility .9s}
+.msg.on{opacity:1;visibility:visible;transform:none}
+.msg .eyebrow{color:#ffb3d9}
+.msg h1{font-size:clamp(2.5rem,6.4vw,5rem);margin:6px 0 18px;text-shadow:0 4px 30px #0006}
+.msg .sub{font-size:1.12rem;color:#f6e6f7;max-width:480px;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.dots{position:absolute;bottom:30px;inset-inline:0;z-index:3}
+.dots .wrap{padding-top:0;padding-bottom:0;display:flex;gap:10px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:#fff7;cursor:pointer;transition:.4s}
+.dots button.on{width:34px;background:#fff}
+@keyframes kb{to{transform:scale(1.12)}}
+
+/* ---------- SERVICES ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.4s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 44px #7a1c8622;border-color:#e6b4dd}
+.card .n{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--pink);opacity:.35;line-height:1}
+.card h3{font-size:1.5rem;color:var(--deep);margin:10px 0 6px}
+.card p{color:var(--mute);font-size:.97rem}
+
+/* ---------- GALLERY ---------- */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gal figure{position:relative;aspect-ratio:1/1;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#f3d3ee,#d9a6e3);display:grid;place-items:center;font:700 3rem 'Playfair Display',serif;color:#ffffffa0}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.gal figure:hover img{transform:scale(1.08)}
+
+/* ---------- PRICES ---------- */
+#tarifs{background:linear-gradient(180deg,#f8ebf6,#fdf9fc)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.tabs button{font-family:inherit;font-weight:500;font-size:.95rem;padding:10px 22px;border-radius:99px;border:1px solid #d9b9df;background:#fff;color:var(--plum);cursor:pointer;transition:.3s}
+.tabs button.on,.tabs button:hover{background:var(--plum);color:#fff;border-color:var(--plum)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;animation:up .6s both}
+.grp{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 14px}
+.grp h3{font-size:1.35rem;color:var(--pink);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px dashed var(--line)}
+.row span:first-child{font-size:.97rem}
+.row b{color:var(--plum);font-weight:600;white-space:nowrap}
+
+/* ---------- CONTACT ---------- */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.clist{display:grid;gap:14px}
+.clist a,.addr{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;transition:.3s}
+.clist a:hover{transform:translateX(6px);border-color:var(--pink)}
+[dir=rtl] .clist a:hover{transform:translateX(-6px)}
+.clist a b{font-weight:500;display:block;line-height:1.2}
+.clist a small{color:var(--mute);font-size:.82rem}
+.addr{background:linear-gradient(135deg,var(--plum),var(--deep));color:#fff;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:34px;border:0}
+.addr h3{font-size:1.8rem}
+.addr .eyebrow{color:#ffd3ec}
+.ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:.3s}
+.ic svg{width:22px;height:22px;fill:#fff}
+.ic.wa{background:#25D366}.ic.ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}.ic.fb{background:#1877F2}.ic.tt{background:#000}
+.map{margin-top:24px;height:380px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 44px #7a1c8622;background:#f3e6f6}
+.map iframe{display:block;width:100%;height:100%;border:0}
+footer{text-align:center;padding:30px 22px calc(30px + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:.88rem;border-top:1px solid var(--line)}
+.soc{display:flex;gap:12px;justify-content:center;margin-bottom:16px}
+.soc a:hover .ic{transform:translateY(-4px) scale(1.08)}
+.fab{position:fixed;inset-inline-end:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px #25d36666;transition:.3s}
+.fab:hover{transform:scale(1.1)}
+.fab svg{width:30px;fill:#fff}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:860px){
+ .burger{display:block}
+ .links{position:absolute;top:100%;inset-inline:0;background:#fdf9fc;flex-direction:column;align-items:stretch;text-align:center;padding:20px;gap:16px;border-bottom:1px solid var(--line);display:none}
+ .links.open{display:flex}
+ .lsw{align-self:center}
+ .cgrid{grid-template-columns:1fr}
+ section{padding:64px 0}
+ .gal{grid-template-columns:repeat(2,1fr);gap:10px}
+ .map{height:300px}
+ #hero{align-items:flex-end;text-align:center}
+ #hero .bg{background-position:62% 20%}
+ #hero::before,[dir=rtl] #hero::before{background:linear-gradient(0deg,rgba(42,21,48,.96) 0%,rgba(42,21,48,.82) 45%,rgba(42,21,48,.15) 80%,rgba(42,21,48,.25) 100%)}
+ #hero .wrap{padding-top:40vh;padding-bottom:84px}
+ .msgs{max-width:none}
+ .msg .sub{margin-inline:auto}
+ .cta{justify-content:center}
+ .dots .wrap{justify-content:center}
+}
+@media(max-width:420px){.btn{width:100%}.row{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}#hero .bg{transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Choix de la langue -->
+<div id="gate" class="on" role="dialog" aria-modal="true" aria-label="Langue / اللغة / Language">
+  <div class="box">
+    <img class="glogo lg" src="logo.png" alt="Pink Beauty Salon">
+    <h1>Pink <em>Beauty</em></h1>
+    <p>Choisissez votre langue · اختاروا لغتكم · Choose your language</p>
+    <div class="langs">
+      <button data-l="fr">Français</button>
+      <button data-l="ar">العربية</button>
+      <button data-l="en">English</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap"><nav>
+    <a href="#hero" class="logo"><img class="lg" src="logo.png" alt="Pink Beauty Salon"><span>Pink <b>Beauty</b></span></a>
+    <div class="links" id="links">
+      <a href="#services" data-t="nav1"></a>
+      <a href="#galerie" data-t="nav4"></a>
+      <a href="#tarifs" data-t="nav2"></a>
+      <a href="#contact" data-t="nav3"></a>
+      <div class="lsw" role="group" aria-label="Langue">
+        <button data-l="fr">FR</button><button data-l="ar">ع</button><button data-l="en">EN</button>
+      </div>
+      <a class="btn wa" target="_blank" rel="noopener" data-t="book"></a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </nav></div>
+</header>
+
+<main>
+<section id="hero" aria-roledescription="carousel" aria-label="Pink Beauty Salon">
+  <div class="bg" role="img" aria-label="Pink Beauty Salon"></div>
+  <div class="wrap">
+    <div class="msgs">
+      <div class="msg on"><p class="eyebrow" data-t="eb"></p><h1 data-t="h0"></h1><p class="sub" data-t="d0"></p><div class="cta"><a class="btn wa" target="_blank" rel="noopener" data-t="book"></a><a class="btn ghost" href="#tarifs" data-t="seeP"></a></div></div>
+      <div class="msg"><p class="eyebrow" data-t="eb"></p><h2 style="color:#fff;font-size:clamp(2.5rem,6.4vw,5rem);margin:6px 0 18px;text-shadow:0 4px 30px #0006" data-t="h1"></h2><p class="sub" data-t="d1"></p><div class="cta"><a class="btn wa" target="_blank" rel="noopener" data-t="book"></a><a class="btn ghost" href="#tarifs" data-t="seeP"></a></div></div>
+      <div class="msg"><p class="eyebrow" data-t="eb"></p><h2 style="color:#fff;font-size:clamp(2.5rem,6.4vw,5rem);margin:6px 0 18px;text-shadow:0 4px 30px #0006" data-t="h2"></h2><p class="sub" data-t="d2"></p><div class="cta"><a class="btn wa" target="_blank" rel="noopener" data-t="book"></a><a class="btn ghost" href="#tarifs" data-t="seeP"></a></div></div>
+      <div class="msg"><p class="eyebrow" data-t="eb"></p><h2 style="color:#fff;font-size:clamp(2.5rem,6.4vw,5rem);margin:6px 0 18px;text-shadow:0 4px 30px #0006" data-t="h3"></h2><p class="sub" data-t="d3"></p><div class="cta"><a class="btn wa" target="_blank" rel="noopener" data-t="book"></a><a class="btn ghost" href="#tarifs" data-t="seeP"></a></div></div>
+    </div>
+  </div>
+  <div class="dots"><div class="wrap" id="dots"></div></div>
+</section>
+
+<section id="services"><div class="wrap">
+  <p class="eyebrow rv" data-t="nav1"></p><h2 class="rv" data-t="st"></h2>
+  <div class="grid" id="sg"></div>
+</div></section>
+
+<section id="galerie"><div class="wrap">
+  <p class="eyebrow rv" data-t="nav4"></p><h2 class="rv" data-t="gt"></h2>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="tarifs"><div class="wrap">
+  <p class="eyebrow rv" data-t="nav2"></p><h2 class="rv" data-t="pt"></h2>
+  <div class="tabs rv" id="tabs" role="tablist"></div>
+  <div class="groups" id="groups"></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <p class="eyebrow rv" data-t="nav3"></p><h2 class="rv" data-t="ct"></h2>
+  <div class="cgrid rv">
+    <div class="clist" id="clist"></div>
+    <div class="addr">
+      <p class="eyebrow" data-t="adr"></p>
+      <h3 data-t="a1"></h3>
+      <p data-t="a2"></p>
+      <a class="btn" style="background:#fff;color:var(--plum);margin-top:8px" href="https://maps.app.goo.gl/UR91b1Bu5FjKJDoW6" target="_blank" rel="noopener" data-t="map"></a>
+    </div>
+  </div>
+  <div class="map rv"><iframe title="Pink Beauty Salon – Oujda" src="https://www.google.com/maps?q=Pink+Beauty+Salon+Tri9+Igharb+Oujda+Maroc&amp;hl=fr&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+</div></section>
+</main>
+
+<footer><div class="soc" id="soc"></div>© 2026 Pink Beauty Salon · Oujda</footer>
+<a class="fab wa" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"/></svg></a>
+
+<script>
+const WA="212609378582";
+const T={
+fr:{nav1:"Services",nav2:"Tarifs",nav4:"Galerie",gt:"Notre univers",nav3:"Contact",book:"Réserver sur WhatsApp",seeP:"Voir les tarifs",eb:"Salon de beauté · Oujda",
+h0:"Révélez votre éclat",d0:"Coiffure, maquillage, soins et ongles : un salon pensé pour sublimer chaque occasion.",
+h1:"Coiffure & couleur",d1:"Coupes, brushing, colorations, balayage et lissages.",
+h2:"Maquillage & cils",d2:"Maquillage invitée, fiançailles, henné et mariée, extensions et lash lift.",
+h3:"Ongles & soins",d3:"Manucure, pédicure, gel, polygel et soins du visage.",
+st:"Tout pour votre beauté",pt:"Nos tarifs",ct:"Venez nous rendre visite",adr:"Adresse",a1:"Tri9 Igharb",a2:"Au-dessus du café Marina, 2ème étage, Oujda",map:"Ouvrir dans Google Maps",from:"dès",dh:"dh",
+sv:[["Coiffure","Coupe, brushing, chignon, wavy et baby liss."],["Maquillage","Maquillage simple, invitée, fiançailles, henné, mariée."],["Épilation","Cire, fil et wax pour le visage et le corps."],["Soins du visage","Des soins du visage pour une peau éclatante."],["Cils","Faux cils, lash lift, brow lift et cils permanents."],["Ongles","Manucure, pédicure, gel, polygel et pose permanente."]],
+tabs:["Cheveux","Mains","Pieds","Épilation","Maquillage","Autres soins"]},
+en:{nav1:"Services",nav2:"Prices",nav4:"Gallery",gt:"Our world",nav3:"Contact",book:"Book on WhatsApp",seeP:"See prices",eb:"Beauty salon · Oujda",
+h0:"Reveal your glow",d0:"Hair, make-up, treatments and nails: a salon made to enhance every occasion.",
+h1:"Hair & colour",d1:"Cuts, blow-dries, colouring, balayage and smoothing treatments.",
+h2:"Make-up & lashes",d2:"Guest, engagement, henna and bridal make-up, lash extensions and lash lift.",
+h3:"Nails & care",d3:"Manicure, pedicure, gel, polygel and facials.",
+st:"Everything for your beauty",pt:"Our prices",ct:"Come and visit us",adr:"Address",a1:"Tri9 Igharb",a2:"Above Café Marina, 2nd floor, Oujda",map:"Open in Google Maps",from:"from",dh:"MAD",
+sv:[["Hair Dresser","Cut, blow-dry, updo, wavy and baby liss."],["Make-up artist","Simple, guest, engagement, henna and bridal make-up."],["Waxing","Wax, threading and waxing for face and body."],["Facials","Facial treatments for radiant skin."],["Eyelashes","False lashes, lash lift, brow lift and permanent lashes."],["Nails","Manicure, pedicure, gel, polygel and permanent polish."]],
+tabs:["Hair","Hands","Feet","Hair removal","Make-up","Other care"]},
+ar:{nav1:"الخدمات",nav2:"الأثمنة",nav4:"المعرض",gt:"عالمنا",nav3:"اتصلوا بنا",book:"احجزي عبر واتساب",seeP:"شاهدي الأثمنة",eb:"صالون تجميل · وجدة",
+h0:"أظهري إشراقتك",d0:"حلاقة، مكياج، عناية وأظافر: صالون يبرز جمالك في كل مناسبة.",
+h1:"الشعر والصبغة",d1:"قص، بروشينغ، صبغات، باليّاج وتمليس.",
+h2:"المكياج والرموش",d2:"مكياج المدعوات والخطوبة والحناء والعروس، ورموش وليفت.",
+h3:"الأظافر والعناية",d3:"مانيكير، بيديكير، جيل، بوليجيل وعناية بالوجه.",
+st:"كل ما تحتاجينه لجمالك",pt:"أثمنتنا",ct:"زورونا",adr:"العنوان",a1:"طريق الغرب",a2:"فوق مقهى مارينا، الطابق الثاني، وجدة",map:"افتحي في خرائط غوغل",from:"ابتداءً من",dh:"درهم",
+sv:[["تصفيف الشعر","قص، بروشينغ، شينيون، ويفي وبيبي ليس."],["المكياج","مكياج بسيط، المدعوات، الخطوبة، الحناء والعروس."],["إزالة الشعر","الحلاوة والخيط والواكس للوجه والجسم."],["العناية بالوجه","جلسات عناية بالوجه لبشرة مشرقة."],["الرموش","رموش اصطناعية، ليفت الرموش والحاجب ورموش دائمة."],["الأظافر","مانيكير، بيديكير، جيل، بوليجيل وصباغة دائمة."]],
+tabs:["الشعر","اليدان","القدمان","إزالة الشعر","المكياج","عناية أخرى"]}
+};
+
+/* items: "fr|en|ar|price" ; "~" = from ; "a/b" = two prices */
+const N={duv:"Duvet|Facial fuzz|الزغب",sou:"Sourcils|Eyebrows|الحاجبان",men:"Menton|Chin|الذقن",nez:"Nez|Nose|الأنف",vis:"Visage|Face|الوجه",ais:"Aisselles|Underarms|الإبطان",db:"Demi-bras|Half arms|نصف الذراعين",be:"Bras entiers|Full arms|الذراعان كاملتان",dj:"Demi-jambes|Half legs|نصف الساقين",je:"Jambes entières|Full legs|الساقان كاملتان",mai:"Maillot|Bikini|البيكيني",com:"Complète|Full body|الجسم كامل"};
+const n=(k,p)=>N[k]+"|"+p;
+const DATA=[
+[["Coiffure|Hairstyling|تصفيف الشعر",[
+"Shampoing|Shampoo|غسل الشعر|10","Shampoing + masque/démêleur + sérum|Shampoo + mask/detangler + serum|غسل + ماسك/مفكك + سيروم|20","Coupe|Haircut|قص الشعر|20","Brushing lisse|Straight blow-dry|بروشينغ ناعم|~30","Brushing bouclé|Curly blow-dry|بروشينغ مموّج|~40","Baby liss|Baby liss|بيبي ليس|~80","Wavy invitée|Wavy – guest|ويفي للمدعوات|~200","Wavy mariée|Wavy – bride|ويفي للعروس|~600","Chignon invitée|Updo – guest|شينيون للمدعوات|~250","Chignon mariée|Updo – bride|شينيون للعروس|~600"]],
+["Coloration|Colouring|الصبغة",[
+"Coloration racines|Root colour|صبغة الجذور|150","Racines sans ammoniaque|Roots, ammonia-free|الجذور بدون أمونيا|200","Coloration complète|Full colour|صبغة كاملة|~200","Complète sans ammoniaque|Full, ammonia-free|كاملة بدون أمونيا|~250","Mèches bonnet (seules / + coloration)|Cap highlights (alone / + colour)|ميش بالقبعة (لوحده / مع الصبغة)|~150/~250","Mèches aluminium (seules / + coloration)|Foil highlights (alone / + colour)|ميش بالألمنيوم (لوحده / مع الصبغة)|~350/~450","Balayage (seul / + coloration)|Balayage (alone / + colour)|باليّاج (لوحده / مع الصبغة)|~350/~450","Ombré (seul / + coloration)|Ombré (alone / + colour)|أومبري (لوحده / مع الصبغة)|~500/~600"]],
+["Soins|Treatments|العناية",[
+"Soin anti-chute|Anti-hair-loss treatment|علاج ضد التساقط|~150","Soin hydratant|Moisturising treatment|علاج مرطّب|~150","Lissage protéine|Protein smoothing|تمليس بالبروتين|~600","Lissage brésilien|Brazilian smoothing|تمليس برازيلي|~600","Lissage botox|Botox smoothing|تمليس بالبوتوكس|~800","Lissage indien|Indian smoothing|تمليس هندي|~1000"]]],
+[["Beauté des mains|Hands|جمال اليدين",[
+"Manucure simple|Simple manicure|مانيكير بسيط|60","Manucure + paraffine|Manicure + paraffin|مانيكير + بارافين|100","Faux ongles|False nails|أظافر اصطناعية|60","Pose vernis permanent BIAB|Permanent polish BIAB|صباغة دائمة BIAB|150","Gel capsules|Gel capsules|جيل كابسول|250","Polygel|Polygel|بوليجيل|300","Gel chablon|Gel (template)|جيل شابلون|350"]]],
+[["Beauté des pieds|Feet|جمال القدمين",[
+"Pédicure simple|Simple pedicure|بيديكير بسيط|100","Pédicure simple + paraffine|Simple pedicure + paraffin|بيديكير بسيط + بارافين|150","Pédicure luxe|Luxury pedicure|بيديكير فاخر|150","Pédicure luxe + paraffine|Luxury pedicure + paraffin|بيديكير فاخر + بارافين|200","Faux ongles|False nails|أظافر اصطناعية|60","Pose vernis permanent BIAB|Permanent polish BIAB|صباغة دائمة BIAB|150","Gel capsules|Gel capsules|جيل كابسول|200"]]],
+[["Cire|Hot wax|الحلاوة",[n("duv",10),n("sou",10),n("men",10),n("nez",10),n("vis",50),n("ais",20),n("db",40),n("be",60),n("dj",40),n("je",60),n("mai",50),n("com","150–200")]],
+["Fil|Threading|الخيط",[n("duv",10),n("sou",10),n("men",10),n("vis",50)]],
+["Wax|Wax|واكس",[n("duv",20),n("sou",20),n("men",20),n("nez",20),n("vis",100),n("ais",40),n("mai",80)]]],
+[["Maquillage & cils|Make-up & lashes|المكياج والرموش",[
+"Faux cils (frange)|False lashes (fringe)|رموش اصطناعية (فرنج)|30","Faux cils (cil à cil)|False lashes (individual)|رموش اصطناعية (رمشة برمشة)|70","Brow lift|Brow lift|بروو ليفت|150","Lash lift|Lash lift|لاش ليفت|200","Cils permanents|Permanent lashes|رموش دائمة|~350","Remplissage cils permanents|Permanent lash refill|ملء الرموش الدائمة|100","Hargous|Hargous|حرقوص|30","Maquillage simple|Simple make-up|مكياج بسيط|100","Maquillage invitée|Guest make-up|مكياج المدعوات|200","Maquillage fiançailles|Engagement make-up|مكياج الخطوبة|~500","Maquillage henné|Henna make-up|مكياج الحناء|~600","Maquillage mariée|Bridal make-up|مكياج العروس|~1000"]],
+["Maquillage permanent|Permanent make-up|المكياج الدائم",["Microblading|Microblading|ميكروبليدينغ|~1500","Glaçage des lèvres|Lip glazing|تلميع الشفاه|~1500"]]],
+[["Dents|Teeth|الأسنان",["Blanchiment dentaire (par séance)|Teeth whitening (per session)|تبييض الأسنان (للحصة)|500","Strass dentaire (l’unité)|Tooth gem (each)|ستراس الأسنان (للقطعة)|100"]],
+["Perçage|Piercing|الثقب",["Bords des oreilles|Ear rim|حافة الأذن|50","Tragus|Tragus|تراغوس|100","Nez|Nose|الأنف|100"]],
+["Bien-être|Wellness|العناية والاسترخاء",["Bougies Hopi|Hopi candles|شموع هوبي|150","Lifting colombien (séance / 10 séances)|Colombian lifting (session / 10 sessions)|ليفتينغ كولومبي (حصة / 10 حصص)|150/1000","Massage relaxant 30 min|Relaxing massage 30 min|مساج استرخاء 30 د|200"]]]
+];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L="fr",tab=0;
+
+/* Réseaux sociaux */
+const SOC=[
+["wa","WhatsApp","+212 609 378 582",null,"M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z"],
+["ig","Instagram","@pink_beauty_salon_2","https://www.instagram.com/pink_beauty_salon_2","M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"],
+["fb","Facebook","Dija khelladi","https://www.facebook.com/share/1Cne5t3Vo8/","M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"],
+["tt","TikTok","@pinkbeauty227","https://www.tiktok.com/@pinkbeauty227","M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"]];
+const ico=o=>`<span class="ic ${o[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${o[4]}"/></svg></span>`;
+$("#clist").innerHTML=SOC.map(o=>`<a ${o[3]?"":'class="wa" '}${o[3]?`href="${o[3]}" `:""}target="_blank" rel="noopener">${ico(o)}<span><b>${o[1]}</b><small dir="ltr">${o[2]}</small></span></a>`).join("");
+$("#soc").innerHTML=SOC.map(o=>`<a ${o[3]?"":'class="wa" '}${o[3]?`href="${o[3]}" `:""}target="_blank" rel="noopener" aria-label="${o[1]}">${ico(o)}</a>`).join("");
+
+/* Galerie : mettre 1.webp ... 20.webp à côté de index.html */
+$("#gal").innerHTML=Array.from({length:20},(_,i)=>i+1).map(k=>`<figure class="rv"><span>${k}</span><img src="${k}.webp" alt="Pink Beauty Salon – ${k}" loading="lazy" decoding="async" onerror="this.remove()"></figure>`).join("");
+
+/* Logo : logo.png, sinon monogramme */
+const MONO="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e6097f'/%3E%3Cstop offset='1' stop-color='%237a1c86'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic'%3EP%3C/text%3E%3C/svg%3E";
+$$("img.lg").forEach(im=>{const f=()=>{im.onerror=null;im.src=MONO};im.addEventListener("error",f);if(im.complete&&im.naturalWidth===0)f()});
+
+/* Rendu */
+const pick=(s,i)=>{const p=s.split("|");return p[i]||p[0]};
+const price=(p,t)=>p.split("/").map(x=>{const f=x[0]==="~";return (f?t.from+" ":"")+(f?x.slice(1):x)+" "+t.dh}).join(" / ");
+const WAMSG={fr:"Bonjour, je souhaite réserver un rendez-vous.",en:"Hello, I would like to book an appointment.",ar:"السلام عليكم، أرغب في حجز موعد."};
+function render(){
+  const t=T[L],i={fr:0,en:1,ar:2}[L];
+  document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+  $$("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $$(".wa").forEach(a=>a.href=`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG[L])}`);
+  $$(".lsw button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+  $("#sg").innerHTML=t.sv.map((s,k)=>`<article class="card rv in"><div class="n">0${k+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join("");
+  $("#tabs").innerHTML=t.tabs.map((x,k)=>`<button role="tab" aria-selected="${k===tab}" class="${k===tab?"on":""}" data-k="${k}">${x}</button>`).join("");
+  $("#groups").innerHTML=DATA[tab].map(g=>`<div class="grp"><h3>${pick(g[0],i)}</h3>${g[1].map(r=>{const p=r.split("|"),pr=p[3]||p[p.length-1];return `<div class="row"><span>${p[i]}</span><b>${price(pr,t)}</b></div>`}).join("")}</div>`).join("");
+}
+function setLang(l){L=l;try{sessionStorage.setItem("pb-lang",l)}catch(e){}$("#gate").classList.remove("on");render()}
+$$("[data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){tab=+b.dataset.k;render()}};
+$("#burger").onclick=()=>{const o=$("#links").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+$("#links").onclick=e=>{if(e.target.closest("a")){$("#links").classList.remove("open");$("#burger").setAttribute("aria-expanded","false")}};
+
+/* Drapeaux */
+const FL={
+fr:'<svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><path fill="#0055A4" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#EF4135" d="M2 0h1v2H2z"/></svg>',
+ar:'<svg viewBox="0 0 90 60" preserveAspectRatio="xMidYMid slice"><rect width="90" height="60" fill="#C1272D"/><path d="M45 17L52.6 40.4 32.7 25.9H57.3L37.4 40.4Z" fill="none" stroke="#006233" stroke-width="2.6"/></svg>',
+en:'<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0V30M0 15H60" stroke="#fff" stroke-width="10"/><path d="M30 0V30M0 15H60" stroke="#C8102E" stroke-width="6"/></svg>'};
+$$("[data-l]").forEach(b=>b.insertAdjacentHTML("afterbegin",`<span class="fl">${FL[b.dataset.l]}</span>`));
+
+/* Langue : l'écran de choix s'affiche à chaque nouvelle visite */
+let saved=null;try{saved=sessionStorage.getItem("pb-lang")}catch(e){}
+try{localStorage.removeItem("pb-lang")}catch(e){}
+if(saved&&T[saved]){L=saved;render();$("#gate").classList.remove("on")}else{render();$("#gate").classList.add("on")}
+
+/* Textes du héros */
+const ms=$$(".msg"),dots=$("#dots");let cur=0,tm;
+ms.forEach((_,k)=>{const b=document.createElement("button");b.setAttribute("aria-label","Slide "+(k+1));b.onclick=()=>{go(k);auto()};dots.appendChild(b)});
+function go(k){cur=k;ms.forEach((s,j)=>s.classList.toggle("on",j===k));[...dots.children].forEach((d,j)=>d.classList.toggle("on",j===k))}
+function auto(){clearInterval(tm);tm=setInterval(()=>go((cur+1)%ms.length),5500)}
+go(0);auto();
+
+/* Apparition au scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+$$(".rv").forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
