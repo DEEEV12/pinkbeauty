@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#3b0f48">
 <meta property="og:title" content="Pink Beauty Salon – Oujda">
 <meta property="og:description" content="Coiffure, maquillage, soins et ongles à Oujda. Réservation par WhatsApp.">
-<meta property="og:image" content="hero.webp">
-<link rel="preload" as="image" href="hero.webp">
+<meta property="og:image" content="hero.webP">
+<link rel="preload" as="image" href="hero.webP">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500;600&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@ h2{font-size:clamp(2rem,4.5vw,3rem);color:var(--deep);margin-bottom:34px}
 
 /* ---------- LANGUAGE GATE ---------- */
 #gate{position:fixed;inset:0;z-index:100;display:none;place-items:center;text-align:center;padding:24px;color:#fff;
- background:linear-gradient(180deg,rgba(42,21,48,.78),rgba(59,15,72,.9)),url(hero.webp) 55% center/cover #3b0f48}
+ background:linear-gradient(180deg,rgba(42,21,48,.78),rgba(59,15,72,.9)),url(hero.webP) 55% center/cover #3b0f48}
 #gate.on{display:grid}
 #gate .box{animation:up .8s both;max-width:520px;width:100%}
 #gate h1{font-size:clamp(2.4rem,8vw,4rem);color:#fff}
@@ -67,7 +67,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 
 /* ---------- HERO (photo background) ---------- */
 #hero{position:relative;margin-top:68px;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);padding:0;display:flex;align-items:center;color:#fff;overflow:hidden;background:#2a1530}
-#hero .bg{position:absolute;inset:0;background:url(hero.webp) 58% center/cover no-repeat;transform:scale(1.04);animation:kb 22s ease-in-out infinite alternate}
+#hero .bg{position:absolute;inset:0;background:url(hero.webP) 58% center/cover no-repeat;transform:scale(1.04);animation:kb 22s ease-in-out infinite alternate}
 #hero::before{content:"";position:absolute;inset:0;z-index:1;
  background:linear-gradient(90deg,rgba(42,21,48,.94) 0%,rgba(42,21,48,.78) 38%,rgba(42,21,48,.25) 70%,rgba(42,21,48,.1) 100%),
             linear-gradient(0deg,rgba(42,21,48,.55),transparent 35%)}
@@ -309,8 +309,8 @@ const ico=o=>`<span class="ic ${o[0]}"><svg viewBox="0 0 24 24" aria-hidden="tru
 $("#clist").innerHTML=SOC.map(o=>`<a ${o[3]?"":'class="wa" '}${o[3]?`href="${o[3]}" `:""}target="_blank" rel="noopener">${ico(o)}<span><b>${o[1]}</b><small dir="ltr">${o[2]}</small></span></a>`).join("");
 $("#soc").innerHTML=SOC.map(o=>`<a ${o[3]?"":'class="wa" '}${o[3]?`href="${o[3]}" `:""}target="_blank" rel="noopener" aria-label="${o[1]}">${ico(o)}</a>`).join("");
 
-/* Galerie : mettre 1.webp ... 20.webp à côté de index.html */
-$("#gal").innerHTML=Array.from({length:20},(_,i)=>i+1).map(k=>`<figure class="rv"><span>${k}</span><img src="${k}.webp" alt="Pink Beauty Salon – ${k}" loading="lazy" decoding="async" onerror="this.remove()"></figure>`).join("");
+/* Galerie : mettre 1.webP ... 20.webP à côté de index.html */
+$("#gal").innerHTML=Array.from({length:20},(_,i)=>i+1).map(k=>`<figure class="rv"><span>${k}</span><img src="${k}.webP" alt="Pink Beauty Salon – ${k}" loading="lazy" decoding="async" onerror="this.remove()"></figure>`).join("");
 
 /* Logo : logo.png, sinon monogramme */
 const MONO="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e6097f'/%3E%3Cstop offset='1' stop-color='%237a1c86'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23g)'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='white' font-family='Georgia,serif' font-style='italic'%3EP%3C/text%3E%3C/svg%3E";
