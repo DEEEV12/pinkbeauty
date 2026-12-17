@@ -72,23 +72,24 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
  radial-gradient(circle at 94% 80%,#b04ac4aa 0,transparent 40%),
  radial-gradient(circle at 58% 96%,#ff6fb577 0,transparent 36%),
  radial-gradient(circle at 30% 10%,#ffffff14 0,transparent 30%),
- linear-gradient(135deg,#3b0f48 0%,#7a1c86 58%,#c2187a 100%);transform:scale(1.04);animation:kb 22s ease-in-out infinite alternate}
+ linear-gradient(135deg,#3b0f48 0%,#7a1c86 58%,#c2187a 100%);transform:scale(1.04);animation:kb 22s ease-in-out infinite alternate;pointer-events:none}
 
-#hero::before{content:"";position:absolute;inset:0;z-index:1;
+#hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
  background:linear-gradient(90deg,rgba(42,21,48,.94) 0%,rgba(42,21,48,.78) 38%,rgba(42,21,48,.25) 70%,rgba(42,21,48,.1) 100%),
             linear-gradient(0deg,rgba(42,21,48,.55),transparent 35%)}
 [dir=rtl] #hero::before{background:linear-gradient(270deg,rgba(42,21,48,.94) 0%,rgba(42,21,48,.78) 38%,rgba(42,21,48,.25) 70%,rgba(42,21,48,.1) 100%),linear-gradient(0deg,rgba(42,21,48,.55),transparent 35%)}
-#hero .wrap{position:relative;z-index:2;width:100%;padding-top:48px;padding-bottom:96px}
+/* FIX : ">" pour ne pas toucher le .wrap des points (dots) */
+#hero>.wrap{position:relative;z-index:2;width:100%;padding-top:48px;padding-bottom:96px}
 .msgs{display:grid;max-width:600px}
-.msg{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease,visibility .9s}
-.msg.on{opacity:1;visibility:visible;transform:none}
+.msg{grid-area:1/1;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease,visibility .9s}
+.msg.on{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .msg .eyebrow{color:#ffb3d9}
 .msg h1,.msg h2{font-size:clamp(2.2rem,1rem + 5.2vw,5rem);color:#fff;margin:6px 0 18px;text-shadow:0 4px 30px #0006;overflow-wrap:break-word}
 .msg .sub{font-size:1.12rem;color:#f6e6f7;max-width:480px;margin-bottom:28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.dots{position:absolute;bottom:30px;inset-inline:0;z-index:3}
+.cta{position:relative;z-index:5;display:flex;gap:12px;flex-wrap:wrap}
+.dots{position:absolute;bottom:30px;inset-inline:0;z-index:3;pointer-events:none}
 .dots .wrap{padding-top:0;padding-bottom:0;display:flex;gap:4px}
-.dots button{position:relative;width:26px;height:26px;border:0;background:0;cursor:pointer;display:grid;place-items:center}
+.dots button{position:relative;width:26px;height:26px;border:0;background:0;cursor:pointer;display:grid;place-items:center;pointer-events:auto}
 .dots button::before{content:"";width:10px;height:10px;border-radius:99px;background:#fff7;transition:.4s}
 .dots button.on::before{width:26px;background:#fff}
 @keyframes kb{to{transform:scale(1.12)}}
@@ -101,7 +102,7 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .card h3{font-size:1.5rem;color:var(--deep);margin:10px 0 6px}
 .card p{color:var(--mute);font-size:.97rem}
 
-/* ---------- GALLERY (photos + vidéos, hauteur naturelle) ---------- */
+/* ---------- GALLERY (photos + vidéos) ---------- */
 .gc{margin-bottom:46px}
 .gh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .gh h3{font-size:1.6rem;color:var(--pink)}
@@ -195,7 +196,7 @@ footer{text-align:center;padding:30px 22px calc(30px + env(safe-area-inset-botto
  #hero{align-items:flex-end;text-align:center}
  #hero .bg{background-position:62% 20%}
  #hero::before,[dir=rtl] #hero::before{background:linear-gradient(0deg,rgba(42,21,48,.96) 0%,rgba(42,21,48,.82) 45%,rgba(42,21,48,.15) 80%,rgba(42,21,48,.25) 100%)}
- #hero .wrap{padding-top:24vh;padding-top:24svh;padding-bottom:84px}
+ #hero>.wrap{padding-top:24vh;padding-top:24svh;padding-bottom:84px}
  .msgs{max-width:none}
  .msg .sub{margin-inline:auto}
  .cta{justify-content:center}
@@ -212,7 +213,7 @@ footer{text-align:center;padding:30px 22px calc(30px + env(safe-area-inset-botto
 /* petits écrans en paysage */
 @media(max-width:860px) and (max-height:520px){
  #hero{min-height:auto}
- #hero .wrap{padding-top:40px;padding-bottom:70px}
+ #hero>.wrap{padding-top:40px;padding-bottom:70px}
  .msg h1,.msg h2{font-size:clamp(1.8rem,6vh,2.4rem);margin-bottom:10px}
  .msg .sub{margin-bottom:16px;font-size:1rem}
  .dots{bottom:16px}
@@ -388,19 +389,19 @@ $("#clist").innerHTML=SOC.map(o=>`<a ${o[3]?"":'class="wa" '}${o[3]?`href="${o[3
 $("#soc").innerHTML=SOC.map(o=>`<a ${o[3]?"":'class="wa" '}${o[3]?`href="${o[3]}" `:""}target="_blank" rel="noopener" aria-label="${o[1]}">${ico(o)}</a>`).join("");
 
 /* ---------- GALERIE : photos + vidéos ----------
-   Les fichiers sont dans le MÊME dossier que index.html, avec leurs noms actuels :
-   1, 2, 3, 4, 5 (vidéos)  et  image, image copy, image copy 2 ... image copy 16 (photos).
+   Les fichiers sont dans le MÊME dossier que index.html :
+   1, 2, 3, 4, 5 (vidéos)  et  1 ... 17 (photos).
    L'extension est détectée automatiquement (mp4/mov/webm pour les vidéos ; png/jpg/webp... pour les photos).
    Catégories : hair, nails, lash, teeth, face                                                    */
 const IMGX=["webp","webP","avif","jpg","jpeg","png","jfif","WEBP","JPG","JPEG","PNG"],VIDX=["mp4","mov","webm","m4v","MP4","MOV"];
 const GC=["all","hair","nails","lash","teeth","face"];
 const G=[
-["v1","v","nails","1"],["1","i","hair"],["2","i","lash"],["3","i","teeth"],
-["v2","v","nails","2"],["4","i","hair"],["5","i","lash"],["6","i","nails"],
-["v3","v","nails","3"],["7","i","hair"],["8","i","face"],["9","i","teeth"],
-["v4","v","nails","4"],["10","i","hair"],["11","i","face"],["12","i","nails"],
-["v5","v","nails","5"],["13","i","hair"],["14","i","hair"],["15","i","hair"],
-["16","i","teeth"],["17","i","hair"]];
+["v1","v","nails","1"],["v2","v","nails","2"],["v3","v","nails","3"],["v4","v","nails","4"],["v5","v","nails","5"],
+["2","i","hair"],["12","i","hair"],["13","i","hair"],["15","i","hair"],["7","i","hair"],["14","i","hair"],["4","i","hair"],["5","i","hair"],
+["17","i","nails"],["8","i","nails"],
+["6","i","lash"],["16","i","lash"],
+["1","i","teeth"],["10","i","teeth"],["11","i","teeth"],
+["3","i","face"],["9","i","face"]];
 let gc="all";
 const gbtn=g=>`<button type="button" class="gi" data-b="${g[0]}" data-k="${g[1]}" data-c="${g[2]}" data-a="${g[3]||""}"></button>`;
 const CATS=["hair","nails","lash","teeth","face","vid"];
