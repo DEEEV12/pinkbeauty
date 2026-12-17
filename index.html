@@ -392,17 +392,17 @@ $("#soc").innerHTML=SOC.map(o=>`<a ${o[3]?"":'class="wa" '}${o[3]?`href="${o[3]}
    1, 2, 3, 4, 5 (vidéos)  et  image, image copy, image copy 2 ... image copy 16 (photos).
    L'extension est détectée automatiquement (mp4/mov/webm pour les vidéos ; png/jpg/webp... pour les photos).
    Catégories : hair, nails, lash, teeth, face                                                    */
-const IMGX=["png","jpg","jpeg","webp","webP","jfif","avif"],VIDX=["mp4","mov","webm","m4v"];
+const IMGX=["webp","webP","avif","jpg","jpeg","png","jfif","WEBP","JPG","JPEG","PNG"],VIDX=["mp4","mov","webm","m4v","MP4","MOV"];
 const GC=["all","hair","nails","lash","teeth","face"];
 const G=[
-["1","v","nails"],["image copy 6","i","hair"],["image copy 5","i","lash"],["image copy 9","i","teeth"],
-["2","v","nails"],["image copy 12","i","hair"],["image copy 15","i","lash"],["image copy 7","i","nails"],
-["3","v","nails"],["image copy 3","i","hair"],["image copy 2","i","face"],["image copy 10","i","teeth"],
-["4","v","nails"],["image copy 14","i","hair"],["image copy 8","i","face"],["image copy 16","i","nails"],
-["5","v","nails"],["image copy 4","i","hair"],["image copy 11","i","hair"],["image copy","i","hair"],
-["image","i","teeth"],["image copy 13","i","hair"]];
+["v1","v","nails","1"],["1","i","hair"],["2","i","lash"],["3","i","teeth"],
+["v2","v","nails","2"],["4","i","hair"],["5","i","lash"],["6","i","nails"],
+["v3","v","nails","3"],["7","i","hair"],["8","i","face"],["9","i","teeth"],
+["v4","v","nails","4"],["10","i","hair"],["11","i","face"],["12","i","nails"],
+["v5","v","nails","5"],["13","i","hair"],["14","i","hair"],["15","i","hair"],
+["16","i","teeth"],["17","i","hair"]];
 let gc="all";
-const gbtn=g=>`<button type="button" class="gi" data-b="${g[0]}" data-k="${g[1]}" data-c="${g[2]}"></button>`;
+const gbtn=g=>`<button type="button" class="gi" data-b="${g[0]}" data-k="${g[1]}" data-c="${g[2]}" data-a="${g[3]||""}"></button>`;
 const CATS=["hair","nails","lash","teeth","face","vid"];
 $("#gcats").innerHTML=CATS.map(c=>{
   const it=G.filter(g=>c==="vid"?g[1]==="v":g[1]!=="v"&&g[2]===c);
@@ -412,11 +412,11 @@ $("#gcats").innerHTML=CATS.map(c=>{
 /* charge un média en testant les extensions, puis l'insère dans le bouton */
 function loadItem(el){
   const base=el.dataset.b;
-  const tries=(el.dataset.k==="v"?VIDX.map(x=>["v",x]):[]).concat(IMGX.map(x=>["i",x]));
+  const tries=el.dataset.k==="v"?[base,el.dataset.a].filter(Boolean).flatMap(b=>VIDX.map(x=>["v",x,b])):IMGX.map(x=>["i",x,base]);
   let k=0;
   const next=()=>{
     if(k>=tries.length){const row=el.parentElement;el.remove();if(row&&!row.children.length)row.closest(".gc").remove();return}
-    const [t,x]=tries[k++],u=encodeURI(base+"."+x);
+    const [t,x,b]=tries[k++],u=encodeURI(b+"."+x);
     if(t==="i"){
       const im=new Image();im.alt="";im.decoding="async";
       im.onload=()=>{IMGX.splice(IMGX.indexOf(x),1);IMGX.unshift(x);el.prepend(im);el.dataset.t="i";el.dataset.s=u;el.classList.remove("v");el.classList.add("ok")};
